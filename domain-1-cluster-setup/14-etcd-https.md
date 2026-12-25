@@ -6,22 +6,53 @@ apt-get -y install tcpdump net-tools
 
 #### Step 1 - Capture Plain Text ETCD Traffic
 
-First tab:
-```sh
-cd /tmp
+- First tab:
+    ```sh
+    cd /tmp
 
-etcd
-```
-Second tab:
-```sh
-tcpdump -i lo -X  port 2379
-```
-Third tab:
-```sh
-etcdctl put course "cks"
+    etcd
+    ```
+- Second tab:
+  - Check on which port etcd is running:
+    ```sh
+    netstat -ntlp
+    ```
+  - Below command can help investigate whether etcd communication is encrypted.
+    ```sh
+    tcpdump -i lo -X  port 2379
+    ```
+    - Scenario 1: Unencrypted communication
+      - If etcd traffic is transmitted without encryption, packet payloads may reveal readable information.
+    - Scenario 2: Encrypted communication (TLS)
+      - If etcd communication uses TLS, the packet payload will generally appear as encrypted data rather than readable Kubernetes information.
+    - Important: Seeing unreadable data alone does not prove TLS is enabled. You should also inspect the TLS handshake or verify the etcd and API server TLS configuration.
+        
 
-etcdctl get course
-```
+- Third tab:
+    ```sh
+    etcdctl put course "cks"
+
+    etcdctl get course
+    ```
+  
+
+- Do a recursive search:
+    ```
+    cd /tmp
+    ls -la
+    cd default.etcd
+    cd member
+    ls -l  #snap,wal
+    ```
+    ```
+    grep -R "kplabs" .
+    ```
+  - view
+    ```
+    cat ./snap/db
+    ```
+  - You will now see some data is present in text which is readable format.
+  
 #### Step 2 - Creating the etcd  Key:
 ```sh
 cd /root/certificates
