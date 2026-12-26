@@ -1,4 +1,4 @@
-#### Step 1 - Generate Client Key:
+#### Step 1 - Generate Client Key (zeal.ca):
 ```sh
 cd /root/certificates
 ```
@@ -6,12 +6,12 @@ cd /root/certificates
 openssl genrsa -out zeal.key 2048
 ```
 
-#### Step 2 - Generate Client CSR
+#### Step 2 - Generate Client CSR (zeal.csr):
 ```
 openssl req -new -key zeal.key -subj "/CN=zealvora" -out zeal.csr
 ```
 
-#### Step 3 - Sign the Client CSR with Certificate Authority
+#### Step 3 - Sign the Client CSR with Certificate Authority (zeal.crt):
 ```sh
 openssl x509 -req -in zeal.csr -CA ca.crt -CAkey ca.key -out zeal.crt -days 1000
 ```
