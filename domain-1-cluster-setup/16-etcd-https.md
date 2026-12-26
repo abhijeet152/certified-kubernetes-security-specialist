@@ -7,11 +7,20 @@ apt-get -y install tcpdump net-tools
 #### Step 1 - Capture Plain Text ETCD Traffic
 
 - First tab:
+  - We are running the etcd in temp for temporary purpose, it creates folder `default.etcd` which can be deleted after use.
     ```sh
     cd /tmp
 
     etcd
     ```
+    ```
+    default.etcd/
+    └── member/
+        ├── snap/
+        │   └── db
+        └── wal/
+    ```
+
 - Second tab:
   - Check on which port etcd is running:
     ```sh
@@ -44,6 +53,7 @@ apt-get -y install tcpdump net-tools
     cd member
     ls -l  #snap,wal
     ```
+
     ```
     grep -R "kplabs" .
     ```
