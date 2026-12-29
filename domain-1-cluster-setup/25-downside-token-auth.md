@@ -29,4 +29,5 @@ Remove the --token-auth option
 ```sh
 systemctl daemon-reload
 systemctl restart kube-apiserver
+systemctl status kube-apiserver
 ```
