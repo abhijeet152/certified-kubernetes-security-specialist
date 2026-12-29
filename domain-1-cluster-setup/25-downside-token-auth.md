@@ -9,6 +9,7 @@ From the below file, remove the line associated with the Bob user
 ```sh
 nano /root/token.csv
 ```
+- we need to restart the api server to update it.
 
 #### Step 2 - Authenticate with BOB token to API Server
 
