@@ -1,3 +1,8 @@
+## Theoritical
+- The tokens are stored in clear-text in a file on the apiserver
+- Tokens cannot be revoked or rotated without restarting the apiserver.
+- Hence, it is recommended to not use this type of authentication.
+
 #### Step 1 Remove Token for BOB user
 
 From the below file, remove the line associated with the Bob user
