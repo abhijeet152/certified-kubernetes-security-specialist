@@ -30,6 +30,7 @@ containerd config default > /etc/containerd/config.toml
 ```sh
 nano /etc/containerd/config.toml
 ```
+- Open the file and search and change the value from false to true.
   --> `SystemdCgroup = true`
 
 ```sh
@@ -63,10 +64,11 @@ sudo apt-mark hold kubelet kubeadm kubectl
 systemctl enable --now kubelet
 ```
 
-#### Step 4 - Initialize Cluster with kubeadm:
+#### Step 4 - Only on Master Node Initialize Cluster with kubeadm:
 ```sh
 kubeadm init --pod-network-cidr=192.168.0.0/16 --kubernetes-version=1.32.0
 ```
+- Copy paste the output to safe place for future reference.
 ```sh
 mkdir -p $HOME/.kube
 sudo cp -i /etc/kubernetes/admin.conf $HOME/.kube/config
@@ -91,15 +93,17 @@ kubectl get pods
 
 ### Worker Node Configuration
 
-Run Step 1 to Step 3 from Master Node configuration in worker node as well
+- Run Step 1 to Step 3 from Master Node configuration in worker node as well
 
-Use the `kubeadm join` command that was generated in your Control Plane Node server. The below command is just for reference.
+- Use the `kubeadm join` command that was generated in your Control Plane Node server. The below command is just for reference.
 
 ```sh
 kubeadm join 209.38.120.248:6443 --token 9vxoc8.cji5a4o82sd6lkqa \
         --discovery-token-ca-cert-hash sha256:1818dc0a5bad05b378dd3dcec2c048fd798e8f6ff69b396db4f5352b63414baf
 ```
-Run the following command in Mater node to ensure that worker node is in Ready status.
+
+### Master Node :
+- Run the following command in Mater node to ensure that worker node is in Ready status.
 
 ```sh
 kubectl get nodes
