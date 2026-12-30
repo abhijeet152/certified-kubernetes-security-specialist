@@ -30,6 +30,14 @@ systemctl restart kube-apiserver
 kubectl get secret --server=https://127.0.0.1:6443 --client-certificate /root/certificates/alice.crt --certificate-authority /root/certificates/ca.crt --client-key /root/certificates/alice.key
 ```
 #### Step 3 - Create Super User
+- There is a group named `system:masters` and any user that are part of this group have an 
+unrestricted access to the Kubernetes API server. 
+- Even if every cluster role and role is deleted from the cluster, users who are members of this group 
+retain full access to the cluster.
+- Membership of system:masters is particularly dangerous when combined with Kubernetes client 
+certificate authentication model, as Kubernetes does not currently provide any mechanism for 
+client certificates to be revoked.
+
 
 ```sh
 cd /root/certificates
