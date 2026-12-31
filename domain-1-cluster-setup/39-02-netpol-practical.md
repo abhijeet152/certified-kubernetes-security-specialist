@@ -10,8 +10,9 @@ metadata:
   name: base-network-policy
 ```
 
-### Example 1
-example-1.yaml
+### Example 1 - Block all Ingress and Egress
+- example-1.yaml
+- {} within namespace where network policy is created, all the pods will be affected.
 ```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -50,7 +51,8 @@ ping google.com
 kubectl delete -f example-1.yaml
 ```
 ### Example 2
-example-2.yaml
+
+- example-2.yaml
 ```yml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
