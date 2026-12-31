@@ -23,6 +23,13 @@ cp config.yaml config.yaml.bak
 Set anonymous auth to false
 Authorization Mode to AlwaysAllow
 ```
+- For testing purpose
+```yaml
+anonymous:
+  enabled: true
+authorization:
+  mode: AlwaysAllow
+```
 
 ```sh
 systemctl restart kubelet
@@ -33,6 +40,8 @@ systemctl status kubelet
 ```sh
 curl -k -X GET https://localhost:10250/pods
 ```
+- Here we will receive the information, as we have enabled authentication & allowed autherization. 
+
 #### Step 4 Download kubeletctl: (Worker Node)
 
 ##### GitHub Repo
@@ -52,4 +61,10 @@ kubeletctl run "whoami" --all-pods -i
 
 ```sh
 openssl s_client -showcerts -connect 127.0.0.1:10250 2>/dev/null | openssl x509 -inform pem -noout -text
+```
+
+- Bring original config.yaml 
+```
+cd /var/lib/kubelet
+mv config.yaml.bak config.yaml
 ```
