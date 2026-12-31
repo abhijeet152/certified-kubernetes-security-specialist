@@ -15,7 +15,7 @@ https://kubernetes.io/docs/concepts/services-networking/ingress/
     ```
 ### Step 2 
 - **Configure Nginx Ingress Controller**
-- Below steps are for kubeadm setup on local servers (OnPrem) because default one uses loadbalancer which can support cloud services.
+  - Below steps are for kubeadm setup on local servers (OnPrem) because default one uses loadbalancer which can support cloud services.
     ```sh
     kubectl create -f https://raw.githubusercontent.com/zealvora/certified-kubernetes-security-specialist/refs/heads/main/domain-1-cluster-setup/nginx-controller.yaml
 
@@ -35,7 +35,7 @@ https://kubernetes.io/docs/concepts/services-networking/ingress/
 
 ### Step 4 
 - **Verify the Default TLS Certificate**
-- Use the NodePort associated with TLS
+  - Use the NodePort associated with TLS
     ```sh
     curl -kv <IP>:NodePort 
     ```

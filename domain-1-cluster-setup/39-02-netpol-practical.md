@@ -3,7 +3,7 @@
 
 base-netpol.yaml
 
-```sh
+```yml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -12,7 +12,7 @@ metadata:
 
 ### Example 1
 example-1.yaml
-```sh
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -51,7 +51,7 @@ kubectl delete -f example-1.yaml
 ```
 ### Example 2
 example-2.yaml
-```sh
+```yml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -64,7 +64,7 @@ spec:
   - Ingress
   - Egress
 ```
-```sh
+```
 kubectl create -f example-2.yaml
 kubectl describe netpol base-network-policy
 ```
@@ -85,7 +85,7 @@ ping <IP-OF-TEST-POD>
 
 ### Example 3
 example-3.yaml
-```sh
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -111,7 +111,7 @@ ping google.com
 ```
 ### Example 4
 example-4.yaml
-```sh
+```yaml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -150,7 +150,7 @@ kubectl delete -f example-4.yaml
 
 ### Example 5
 example-5.yaml
-```sh
+```yml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
@@ -187,7 +187,7 @@ kubectl delete -f example-5.yaml
 ```
 ### Example 6
 example-6.yaml
-```sh
+```yml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:

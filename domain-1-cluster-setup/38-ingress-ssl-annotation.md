@@ -19,6 +19,9 @@ metadata:
   annotations:
     nginx.ingress.kubernetes.io/ssl-redirect: "false"
 ```
+- Note:
+  - In older version of nginx ingress controller by default the settings was "false" as above.
+  - But in newer version http to https redirection is by default, and if we want to stop it then need to make changes as mentioned above.
 
 ### Test the Setup
 ```sh
