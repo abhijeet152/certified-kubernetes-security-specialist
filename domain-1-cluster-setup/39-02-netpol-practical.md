@@ -42,6 +42,7 @@ metadata:
   curl
   ping google.com
   ```
+- Create policy
   ```sh
   kubectl create -f example-1.yaml
   kubectl get netpol
@@ -53,7 +54,7 @@ metadata:
   kubectl exec -it test-pod --sh
   ping google.com
   ```
-
+- Delete policy.
   ```sh
   kubectl delete -f example-1.yaml
   ```
