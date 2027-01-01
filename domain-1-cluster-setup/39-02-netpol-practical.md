@@ -220,6 +220,7 @@ kubectl delete -f example-5.yaml
 - This policy allows all pods in the production namespace to send outgoing traffic only to IP address 8.8.8.8, assuming no other NetworkPolicy allows additional egress traffic.
 - It does not restrict incoming traffic (Ingress).
 - example-6.yaml
+
 ```yml
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
@@ -235,9 +236,10 @@ spec:
   policyTypes:
   - Egress
 ```
+
 ```sh
 kubectl create -f example-6.yaml
-``
+```
 ```sh
 kubectl exec -it prod-pod -n production -- sh
 ping 8.8.8.8
